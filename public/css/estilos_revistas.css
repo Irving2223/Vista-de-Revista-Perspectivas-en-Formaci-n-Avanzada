@@ -1,0 +1,963 @@
+/* ============================================================
+   Páginas de Revistas — Fondo Editorial UPTAG
+   Hero tipo landing: logo destacado, título y CTA de normas.
+   Tokens: verde #1a3a2e · naranja #e07c2e
+   ============================================================ */
+
+/* ── Hero de la revista ── */
+.rev-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef3ef 0%, #f8faf8 100%);
+    border-bottom: 1px solid #e4ebe6;
+}
+
+.rev-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../assets/publicaciones/FONDO%20DE%20PUBLICACIONES.webp') center / cover no-repeat;
+    opacity: 0.1;
+}
+
+.rev-hero::after {
+    content: "";
+    position: absolute;
+    top: -28%;
+    right: -12%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 124, 46, 0.16), transparent 66%);
+    pointer-events: none;
+}
+
+.rev-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 4rem;
+    text-align: center;
+}
+
+/* Logo de la revista: webp transparente, centrado y en buen tamaño */
+.rev-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.85rem;
+}
+
+.rev-logo img {
+    display: block;
+    width: auto;
+    max-width: min(460px, 88%);
+    max-height: 190px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 26px rgba(26, 58, 46, 0.10));
+}
+
+/* Texto */
+.rev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.4rem 1rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--naranja);
+    background: #fdf1e6;
+    border: 1px solid rgba(224, 124, 46, 0.22);
+    border-radius: 999px;
+}
+
+.rev-title {
+    margin: 1.1rem 0 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--verde);
+}
+
+.rev-desc {
+    max-width: 700px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #41524a;
+}
+
+.rev-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.rev-stats-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.8rem;
+    color: #5a6a63;
+    background: #fff;
+    border: 1px solid #e3eae5;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px -20px rgba(26, 58, 46, 0.5);
+}
+
+.rev-stats-badge strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--verde);
+}
+
+/* Acciones */
+.rev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.9rem;
+}
+
+.rev-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.rev-btn i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.rev-btn--primary {
+    background: var(--verde);
+    color: #fff;
+    box-shadow: 0 18px 34px -20px rgba(26, 58, 46, 0.75);
+}
+
+.rev-btn--primary:hover {
+    background: var(--verde-mid, #24503f);
+    transform: translateY(-1px);
+    box-shadow: 0 22px 40px -20px rgba(26, 58, 46, 0.8);
+}
+
+.rev-btn--ghost {
+    background: #fff;
+    color: var(--verde);
+    border: 1px solid #dfe7e2;
+}
+
+.rev-btn--ghost:hover {
+    border-color: rgba(26, 58, 46, 0.35);
+    transform: translateY(-1px);
+}
+
+.rev-btn--orange {
+    background: var(--naranja);
+    color: #fff;
+    box-shadow: 0 18px 34px -20px rgba(224, 124, 46, 0.85);
+}
+
+.rev-btn--orange:hover {
+    background: #c96a20;
+    transform: translateY(-1px);
+}
+
+.rev-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .rev-hero-inner {
+        padding: 2.6rem 1.25rem 3.1rem;
+    }
+
+    .rev-logo img {
+        max-width: min(360px, 86%);
+        max-height: 155px;
+    }
+
+    .rev-actions {
+        margin-top: 1.7rem;
+    }
+
+    .rev-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .rev-logo img {
+        max-height: 120px;
+    }
+
+    .rev-title {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+    }
+}
+
+/* ============================================================
+   Página de revistas — landing (revistas.php)
+   ============================================================ */
+
+/* ── Hero ── */
+.revs-hero {
+    position: relative;
+    padding: 2.25rem 1.5rem 3.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, #f4f8f5 0%, #ffffff 100%);
+}
+
+/* Variante con fondo: en esta copia estática no se incluye la imagen de fondo. */
+
+.revs-hero--fondo .revs-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.revs-hero--fondo .revs-hero-logo {
+    filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.95));
+}
+
+.revs-hero--fondo .revs-title,
+.revs-hero--fondo .revs-sub {
+    text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95), 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+
+.revs-hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.revs-hero-logo {
+    display: block;
+    width: auto;
+    max-width: 200px;
+    max-height: 130px;
+    height: auto;
+    margin: 0 auto 1.75rem;
+}
+
+.revs-kicker {
+    display: inline-block;
+    margin: 0 0 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--naranja);
+}
+
+.revs-title {
+    margin: 0 0 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--verde);
+}
+
+.revs-title-accent {
+    color: var(--naranja);
+}
+
+.revs-sub {
+    max-width: 560px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #5a6a63;
+}
+
+.revs-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.revs-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem 3.5rem;
+    max-width: 640px;
+    margin: 2.75rem auto 0;
+    padding-top: 2.25rem;
+    border-top: 1px solid #e6ece8;
+}
+
+.revs-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 110px;
+}
+
+.revs-stat strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--verde);
+}
+
+.revs-stat span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7b8a83;
+}
+
+/* ── Catálogo ── */
+.revs-section {
+    padding: 4.5rem 1.75rem 5rem;
+    background: #ffffff;
+    border-top: 1px solid #eef2ef;
+}
+
+.revs-head {
+    max-width: 620px;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+.revs-head-title {
+    margin: 0 0 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--verde);
+}
+
+.revs-head-sub {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: #5a6a63;
+}
+
+/* Revistas apiladas una debajo de otra */
+.revs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.revs-card {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e6ece8;
+    border-radius: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.revs-card:hover {
+    transform: translateY(-3px);
+    border-color: #d9e3dd;
+    box-shadow: 0 30px 50px -38px rgba(26, 58, 46, 0.55);
+}
+
+/* Contenedor del logo */
+.revs-card-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 340px;
+    width: 340px;
+    min-height: 240px;
+    padding: 2.5rem 2.25rem;
+    background: #f7faf8;
+    border-right: 1px solid #edf2ef;
+}
+
+.revs-card-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Portada a sangre en el panel lateral de revistas.php: el contenedor conserva
+   las dimensiones y el fondo claro del componente de colecciones.php, y la
+   imagen lo cubre recortada como en las portadas de publicaciones.php. */
+.revs-card-media--cover {
+    padding: 0;
+}
+
+.revs-card-media--cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+}
+
+.revs-card-count {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    padding: 0.3rem 0.7rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #4b5b54;
+    background: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 999px;
+}
+
+.revs-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 2.25rem 2.5rem;
+}
+
+.revs-card-badge {
+    margin: 0 0 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--naranja);
+}
+
+.revs-card-title {
+    margin: 0 0 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--verde);
+}
+
+.revs-card-desc {
+    max-width: 620px;
+    margin: 0 0 1.6rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #5a6a63;
+}
+
+.revs-card-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eef2ef;
+}
+
+.revs-card-actions .revs-btn {
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+
+/* ── Botones del listado ── */
+.revs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.revs-btn i {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.revs-btn--primary {
+    background: var(--verde);
+    color: #fff;
+}
+
+.revs-btn--primary:hover {
+    background: var(--verde-mid, #1a4731);
+}
+
+.revs-btn--ghost {
+    background: #fff;
+    color: var(--verde);
+    border: 1px solid #dfe7e2;
+}
+
+.revs-btn--ghost:hover {
+    border-color: rgba(26, 58, 46, 0.35);
+}
+
+.revs-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+/* ── CTA final (fondo naranja) ── */
+.revs-final {
+    padding: 4.75rem 1.75rem;
+    background: var(--naranja);
+}
+
+.revs-final-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.revs-final-kicker {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.revs-final-title {
+    margin: 0.85rem 0 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.revs-final-sub {
+    max-width: 520px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.93rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.revs-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+}
+
+.revs-final .rev-btn--orange {
+    background: #ffffff;
+    color: var(--verde);
+    box-shadow: 0 18px 34px -22px rgba(80, 35, 0, 0.55);
+}
+
+.revs-final .rev-btn--orange:hover {
+    background: #fff6ee;
+}
+
+.revs-final .rev-btn--ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.revs-final .rev-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Variante grisácea del CTA final (revistas.php) */
+.revs-final--gris {
+    background: #eef1ef;
+}
+
+.revs-final--gris .revs-final-kicker {
+    color: #7b8a83;
+}
+
+.revs-final--gris .revs-final-title {
+    color: var(--verde);
+}
+
+.revs-final--gris .revs-final-sub {
+    color: #5a6a63;
+}
+
+.revs-final--gris .rev-btn--orange {
+    background: var(--naranja);
+    color: #fff;
+    box-shadow: 0 18px 34px -20px rgba(224, 124, 46, 0.85);
+}
+
+.revs-final--gris .rev-btn--orange:hover {
+    background: #c96a20;
+}
+
+.revs-final--gris .rev-btn--ghost {
+    background: #fff;
+    color: var(--verde);
+    border: 1px solid #dfe7e2;
+}
+
+.revs-final--gris .rev-btn--ghost:hover {
+    background: #f7faf8;
+    border-color: rgba(26, 58, 46, 0.35);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .revs-card {
+        flex-direction: column;
+    }
+
+    .revs-card-media {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 0;
+        height: 210px;
+        border-right: none;
+        border-bottom: 1px solid #edf2ef;
+    }
+
+    .revs-card-body {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .revs-hero {
+        padding: 1.75rem 1.25rem 2.75rem;
+    }
+
+    .revs-hero-logo {
+        max-width: 160px;
+        max-height: 105px;
+    }
+
+    .revs-stats {
+        gap: 1.25rem 2rem;
+        margin-top: 2.25rem;
+    }
+
+    .revs-section {
+        padding: 3.25rem 1.25rem 3.75rem;
+    }
+
+    .revs-head {
+        margin-bottom: 2.25rem;
+    }
+
+    .revs-grid {
+        gap: 1.5rem;
+    }
+
+    .revs-card-actions {
+        flex-wrap: wrap;
+    }
+
+    .revs-card-actions .revs-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .revs-final {
+        padding: 3.5rem 1.25rem;
+    }
+
+    .revs-final-actions .rev-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* ============================================================
+   Emblema de colección + tarjetas de colecciones
+   (mismo lenguaje visual que las revistas)
+   ============================================================ */
+
+/* Emblema circular en el hero de cada colección */
+.rev-emblema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 1.85rem;
+    background: #ffffff;
+    border: 1px solid #e2eae5;
+    border-radius: 50%;
+    box-shadow: 0 22px 40px -26px rgba(26, 58, 46, 0.35);
+}
+
+.rev-emblema i {
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--verde);
+}
+
+/* Contenedor del icono en las tarjetas del listado de colecciones */
+.revs-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    background: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 50%;
+    color: var(--verde);
+}
+
+.revs-card-icon i {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+@media (max-width: 900px) {
+    .rev-emblema {
+        width: 100px;
+        height: 100px;
+    }
+
+    .rev-emblema i {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .rev-emblema {
+        width: 92px;
+        height: 92px;
+        margin-bottom: 1.5rem;
+    }
+
+    .revs-card-icon {
+        width: 88px;
+        height: 88px;
+    }
+
+    .revs-card-icon i {
+        font-size: 2.2rem;
+    }
+}
+
+/* ---------- Ficha compacta: equipo editorial + respaldo institucional ---------- */
+.rev-ficha {
+    background: #ffffff;
+    border-bottom: 1px solid #e6ece8;
+}
+
+.rev-ficha-inner {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: center;
+}
+
+.rev-ficha-inner--split {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+}
+
+.rev-ficha-inner--split .rev-ficha-col + .rev-ficha-col {
+    border-left: 1px solid #edf1ee;
+    padding-left: 3.5rem;
+}
+
+.rev-ficha-inner:not(.rev-ficha-inner--split) .rev-ficha-col {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.rev-ficha-kicker {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--naranja);
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+}
+
+.rev-ficha-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.35rem, 2vw, 1.6rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--verde);
+    margin: 0 0 1.1rem;
+}
+
+.rev-ficha-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: -0.6rem 0 1.15rem;
+}
+
+.rev-ficha-team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+}
+
+.rev-ficha-role {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--naranja);
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+.rev-ficha-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--verde);
+    margin: 0;
+}
+
+.rev-ficha-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.rev-ficha-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 110px;
+    aspect-ratio: 3 / 2;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.rev-ficha-logo--filled {
+    background: #ffffff;
+    border: 1px solid #eef1ef;
+    box-shadow: 0 1px 2px rgba(26, 58, 46, 0.05);
+}
+
+.rev-ficha-logo--filled img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    padding: 0.2rem;
+}
+
+.rev-ficha-logo--empty {
+    background: #f8faf9;
+    border: 1px dashed #d8e1db;
+}
+
+.rev-ficha-logo-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.3rem;
+    font-size: 0.62rem;
+    line-height: 1.15;
+    color: #a7b5ad;
+    text-align: center;
+    word-break: break-word;
+}
+
+.rev-ficha-logo-hint i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media (max-width: 860px) {
+    .rev-ficha-inner--split {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+    }
+
+    .rev-ficha-inner--split .rev-ficha-col + .rev-ficha-col {
+        border-left: 0;
+        border-top: 1px solid #edf1ee;
+        padding-left: 0;
+        padding-top: 1.6rem;
+    }
+
+    .rev-ficha-title {
+        margin-bottom: 0.75rem;
+    }
+
+    .rev-ficha-sub {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .rev-ficha-inner {
+        padding: 2rem 1.25rem;
+    }
+
+    .rev-ficha-logos {
+        gap: 0.6rem;
+    }
+
+    .rev-ficha-logo {
+        flex: 1 1 92px;
+        border-radius: 12px;
+    }
+
+    .rev-ficha-team {
+        gap: 1rem 1.75rem;
+    }
+}

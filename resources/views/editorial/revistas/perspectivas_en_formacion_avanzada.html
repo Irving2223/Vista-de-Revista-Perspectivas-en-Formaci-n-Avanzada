@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ===== META BÁSICOS ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+
+    <!-- ===== SEO / METADATOS ===== -->
+    <title>Perspectivas en Formación Avanzada — Fondo Editorial UPTAG</title>
+    <meta name="description" content="Publicación científica arbitrada, de los Programas Nacionales de Formación Avanzada, esta es una publicación electrónica continua de carácter científico – académico.">
+    <meta name="keywords" content="editorial universitaria, UPTAG, publicaciones académicas, libros científicos, revistas indexadas, fondo editorial, Servando Garcés, Falcon, Venezuela">
+
+    <!-- ===== OPEN GRAPH / TWITTER ===== -->
+    <meta property="og:title" content="Perspectivas en Formación Avanzada — Fondo Editorial UPTAG">
+    <meta property="og:description" content="Publicación científica arbitrada, de los Programas Nacionales de Formación Avanzada, esta es una publicación electrónica continua de carácter científico – académico.">
+    <meta property="og:image" content="../../../../public/assets/img/logos/LOGO%20EDITORIAL%20UPTAG.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Perspectivas en Formación Avanzada — Fondo Editorial UPTAG">
+    <meta name="twitter:description" content="Publicación científica arbitrada, de los Programas Nacionales de Formación Avanzada, esta es una publicación electrónica continua de carácter científico – académico.">
+    <meta name="twitter:image" content="../../../../public/assets/img/logos/LOGO%20EDITORIAL%20UPTAG.webp">
+
+    <!-- ===== FAVICON ===== -->
+    <link rel="shortcut icon" href="../../../../public/assets/img/logos/LOGO%20EDITORIAL%20UPTAG.webp" type="image/x-icon">
+
+    <!-- ===== ESTILOS LOCALES ===== -->
+    <link href="../../../../public/css/output.css" rel="stylesheet">
+    <link href="../../../../public/css/boxicons.min.css" rel="stylesheet">
+    <link href="../../../../public/css/estilo_selection.css" rel="stylesheet">
+    <link href="../../../../public/css/estilos_index.css" rel="stylesheet">
+    <link href="../../../../public/css/animate.min.css" rel="stylesheet">
+
+    <!-- ===== ESTILOS INLINE / ESPECÍFICOS DE PÁGINA ===== -->
+    <style>
+        :root {
+            --brand: #0d9488; --brand-50: #f0fdfa; --brand-100: #ccfbf1; --brand-200: #99f6e4; --brand-300: #5eead4; --brand-400: #2dd4bf; --brand-500: #14b8a6; --brand-600: #0d9488; --brand-700: #0f766e; --brand-800: #115e59; --brand-900: #134e4a;
+        }
+        * { font-family: 'Inter', sans-serif; }
+        .display { font-family: 'Inter', sans-serif; font-weight: 800; }
+        html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeScale { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        .animate-fade-scale { animation: fadeScale 0.25s ease both; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(13,148,136,0.3); } 50% { box-shadow: 0 0 0 12px rgba(13,148,136,0); } }
+
+        .animate-marquee { animation: marquee 40s linear infinite; }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2.5s infinite; }
+        .fade-up { animation: fadeUp 0.6s ease both; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        .carousel-slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.9); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; }
+        .carousel-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+        .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s ease; }
+        .carousel-dot.active { background: #14b8a6; width: 24px; border-radius: 4px; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        .revista-tab { cursor: pointer; transition: all 0.3s ease; position: relative; white-space: nowrap; }
+        .revista-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #0d9488; transform: scaleX(0); transition: transform 0.3s ease; }
+        .revista-tab.active::after { transform: scaleX(1); }
+        .revista-panel { display: none; animation: fadeUp 0.4s ease; }
+        .revista-panel.active { display: block; }
+
+        .search-box:focus-within { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.12); }
+
+        .card { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08); }
+
+        .hero-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; filter: blur(100px); opacity: 0.08; pointer-events: none; }
+
+        @media (max-width: 640px) {
+            .revista-tab { font-size: 0.7rem; padding: 0 0.25rem 0.5rem; white-space: normal; line-height: 1.3; }
+            .m-nav-link { padding: 0.625rem 0.75rem !important; font-size: 0.9rem !important; border-bottom: 1px solid #f1f5f9; }
+            .m-nav-link:last-child { border-bottom: none; }
+            .m-card-stack > * + * { margin-top: 0; }
+        }
+        @media (max-width: 768px) { .revista-tab { white-space: normal; } }
+        @media (max-width: 380px) { .display { word-break: break-word; } }
+
+        @supports (-webkit-touch-callout: none) { .min-h-screen { min-height: -webkit-fill-available; } }
+
+        .nav-link { position: relative; }
+        .dropdown-menu { transform: translateY(4px); }
+        .group:hover .dropdown-menu { transform: translateY(0); }
+    </style>
+
+    <!-- ===== ESTILOS DE REVISTAS ===== -->
+    <link href="../../../../public/css/estilos_revistas.css?v=22" rel="stylesheet">
+</head>
+<body class="text-slate-800 font-sans">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-100 shadow-sm">
+        <nav class="max-w-6xl mx-auto pl-2 sm:pl-4 pr-4 sm:pr-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="flex items-center shrink-0">
+                    <img draggable="false" src="../../../../public/assets/img/logos/LOGO%20EDITORIAL%20UPTAG.webp" class="h-9 w-9" alt="UPTAG">
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <div class="hidden lg:flex items-center gap-1">
+
+                    <!-- INICIO -->
+                    <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors">Inicio</a>
+
+                    <!-- QUIENES SOMOS -->
+                    <div class="relative group">
+                        <button class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors flex items-center gap-1">
+                            Quiénes Somos
+                            <svg class="w-3.5 h-3.5 mt-0.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 mt-1 w-56 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Reseña Histórica</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Misión y Visión</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Políticas Editoriales</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Consejo Editorial</a>
+                        </div>
+                    </div>
+
+                    <!-- PUBLICACIONES -->
+                    <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors">Publicaciones</a>
+
+                    <!-- COLECCIONES -->
+                    <div class="relative group">
+                        <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors flex items-center gap-1 no-underline">
+                            Colecciones
+                            <svg class="w-3.5 h-3.5 mt-0.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Todas las colecciones</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Unión Global</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Artes</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Docta</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Médanos de Coro</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Investigación</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Formación Avanzada</a>
+                        </div>
+                    </div>
+
+                    <!-- NUESTRAS REVISTAS -->
+                    <div class="relative group">
+                        <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors flex items-center gap-1 no-underline">
+                            Nuestras Revistas
+                            <svg class="w-3.5 h-3.5 mt-0.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Todas las revistas</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Perspectivas en Formación Avanzada</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Enfoque Tecnológico Universitario</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors">Tendencias en la Investigación Universitaria</a>
+                        </div>
+                    </div>
+
+                    <!-- PUBLICA CON NOSOTROS -->
+                    <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors">Publica con Nosotros</a>
+
+                    <div class="ml-auto flex items-center gap-1">
+                        <!-- PREGUNTAS FRECUENTES -->
+                        <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 rounded-lg transition-colors">Preguntas Frecuentes</a>
+
+                        <!-- BOT DE TELEGRAM -->
+                        <a href="#" rel="noopener" class="px-3 py-2 text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg shadow-sm flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            Bot de Telegram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MOBILE TOGGLE -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button type="button" data-collapse-toggle="m-menu" aria-controls="m-menu" aria-expanded="false" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="m-menu" class="hidden lg:hidden pb-3 border-t border-slate-100 pt-2">
+                <a href="#" class="block py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">Inicio</a>
+
+                <div class="relative">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">
+                        Quiénes Somos
+                        <svg class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </button>
+                    <div class="hidden pl-4 pb-1">
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Reseña Histórica</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Misión y Visión</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Políticas Editoriales</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Consejo Editorial</a>
+                    </div>
+                </div>
+
+                <a href="#" class="block py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">Publicaciones</a>
+
+                <div class="relative">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">
+                        Colecciones
+                        <svg class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </button>
+                    <div class="hidden pl-4 pb-1">
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Todas las colecciones</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Unión Global</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Artes</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Docta</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Médanos de Coro</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Investigación</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Formación Avanzada</a>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">
+                        Nuestras Revistas
+                        <svg class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </button>
+                    <div class="hidden pl-4 pb-1">
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Todas las revistas</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Perspectivas en Formación Avanzada</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Enfoque Tecnológico Universitario</a>
+                        <a href="#" class="block py-2 px-3 text-sm text-slate-500 hover:text-orange-600 rounded-lg">Tendencias en la Investigación Universitaria</a>
+                    </div>
+                </div>
+
+                <a href="#" class="block py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">Publica con Nosotros</a>
+                <a href="#" class="block py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">Preguntas Frecuentes</a>
+                <a href="https://t.me/EditorialUPTAG_bot" target="_blank" rel="noopener" class="block py-2 px-3 text-sm text-slate-600 hover:bg-orange-50 rounded-lg">Bot de Telegram</a>
+            </div>
+        </nav>
+    </header>
+
+    <script src="../../../../public/librerias/flowbite/flowbite.min.js"></script>
+
+    <!-- BREADCRUMB -->
+    <section style="background:transparent; padding-top:4.5rem;">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6" style="padding-top:1rem; padding-bottom:1rem;">
+            <nav style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; color:#9aaaa4;">
+                <a href="#" style="color:var(--naranja); text-decoration:none; transition:color 0.15s;">Inicio</a>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                <a href="#" style="color:var(--naranja); text-decoration:none; transition:color 0.15s;">Nuestras Revistas</a>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                <span style="color:var(--verde); font-weight:500; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Perspectivas en Formación Avanzada</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- HERO REVISTA -->
+    <section class="rev-hero">
+        <div class="rev-hero-inner">
+            <div class="rev-logo" data-animate="fadeIn">
+                <img draggable="false" src="../../../../public/assets/img/logos/LOGO%20PERSPECTIVAS.webp" alt="Logo de la revista Perspectivas en Formación Avanzada">
+            </div>
+
+            <h1 class="rev-title" data-animate="fadeIn" style="--animate-delay:0.1s;">Perspectivas en Formación Avanzada</h1>
+            <p class="rev-desc" data-animate="fadeIn" style="--animate-delay:0.16s;">Publicación científica arbitrada, de los Programas Nacionales de Formación Avanzada, esta es una publicación electrónica continua de carácter científico – académico.</p>
+
+            <div class="rev-actions" data-animate="fadeIn" style="--animate-delay:0.28s;">
+                <a href="../../../../public/uploads/normas/NORMAS%20REVISTA%20PERSPECTIVAS%20EN%20FORMACI%C3%93N%20AVANZADA%20ver%202%20(1).pdf" target="_blank" rel="noopener" class="rev-btn rev-btn--primary">
+                    <i class='bx bx-download'></i>
+                    Descargar normas de publicación
+                </a>
+                <a href="#" class="rev-btn rev-btn--ghost">
+                    <i class='bx bx-grid-alt'></i>
+                    Ver publicaciones
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECCIÓN Y RESPALDO -->
+    <section class="rev-ficha">
+        <div class="rev-ficha-inner rev-ficha-inner--split">
+            <div class="rev-ficha-col">
+                <p class="rev-ficha-kicker">Equipo editorial</p>
+                <h2 class="rev-ficha-title">Dirección de la revista</h2>
+                <div class="rev-ficha-team">
+                    <div class="rev-ficha-member">
+                        <p class="rev-ficha-role">Coordinador</p>
+                        <p class="rev-ficha-name">Dr. Alexander Guarenas M.</p>
+                    </div>
+                    <div class="rev-ficha-member">
+                        <p class="rev-ficha-role">Editora</p>
+                        <p class="rev-ficha-name">Lcda. Gabriela Castillo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rev-ficha-col">
+                <h2 class="rev-ficha-title">Avalada por</h2>
+                <p class="rev-ficha-sub">Instituciones y entidades que respaldan esta publicación.</p>
+                <div class="rev-ficha-logos">
+                    <div class="rev-ficha-logo rev-ficha-logo--filled" title="Zenodo">
+                        <img draggable="false" src="../../../../public/assets/img/logos/revistas/logos-indexados/Perspectivas%20en%20Formaci%C3%B3n%20Avanzada/ZENODO.webp" alt="Zenodo" width="300" height="200">
+                    </div>
+                    <div class="rev-ficha-logo rev-ficha-logo--filled" title="Academia">
+                        <img draggable="false" src="../../../../public/assets/img/logos/revistas/logos-indexados/Perspectivas%20en%20Formaci%C3%B3n%20Avanzada/ACADEMIA.webp" alt="Academia" width="300" height="200">
+                    </div>
+                    <div class="rev-ficha-logo rev-ficha-logo--filled" title="OpenAIRE Explore">
+                        <img draggable="false" src="../../../../public/assets/img/logos/revistas/logos-indexados/Perspectivas%20en%20Formaci%C3%B3n%20Avanzada/OPEN%20AIRE%20-%20EXPLORE.webp" alt="OpenAIRE Explore" width="300" height="200">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="py-12 md:py-16 bg-slate-50 min-h-[40vh]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <h2 class="display text-2xl md:text-3xl font-bold text-slate-800 mb-2">Publicaciones de la revista</h2>
+                <p class="text-sm text-slate-400">Explora los volúmenes y ediciones disponibles para lectura y descarga.</p>
+            </div>
+
+            <div class="text-center py-20">
+                <i class='bx bx-book-open text-6xl text-slate-200 mb-4'></i>
+                <p class="text-lg font-semibold text-slate-400">No hay publicaciones de esta revista por ahora</p>
+                <p class="text-sm text-slate-300 mt-1">Pronto estaremos añadiendo nuevo contenido.</p>
+                <a href="#" class="mt-6 inline-flex items-center gap-2 text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition-all no-underline" style="background:var(--verde);" onmouseover="this.style.background='var(--verde-mid)'" onmouseout="this.style.background='var(--verde)'">
+                    <i class='bx bx-arrow-back'></i> Ver publicaciones
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pb-16 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-8 md:p-10 text-center">
+                <i class='bx bx-book-open text-5xl mb-3 block' style="color:var(--verde);"></i>
+                <h3 class="display text-xl md:text-2xl font-bold text-slate-800 mb-2">¿Quieres publicar en esta revista?</h3>
+                <p class="text-sm text-slate-500 mb-6 max-w-md mx-auto">El Fondo Editorial Universitario Servando Garcés acompaña a los autores en el proceso editorial, desde la propuesta hasta la publicación arbitrada.</p>
+                <div class="rev-cta-actions">
+                    <a href="#" class="rev-btn rev-btn--orange">
+                        <i class='bx bx-chevron-right'></i>
+                        Publica con nosotros
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  Estilos en css del footer -->
+    <style>
+        /* ── Variables de color usadas por el footer ── */
+        :root {
+            --naranja: #e07c2e;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #0d2419;
+            color: rgba(255, 255, 255, 0.55);
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.78rem;
+            line-height: 1.6;
+            margin-top: 0.8rem;
+            max-width: 280px;
+        }
+
+        .footer-brand .cc {
+            font-size: 0.68rem;
+            margin-top: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--naranja);
+        }
+
+        .footer-contact {
+            font-size: 0.78rem;
+            line-height: 1.7;
+        }
+
+        .footer-contact a {
+            color: var(--naranja);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.72rem;
+            text-align: center;
+        }
+
+        /* ── Responsive: solo footer ── */
+        @media (max-width: 768px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- ══ FOOTER ══ -->
+    <footer style="background-image:url('../../../../public/assets/img/CUADRICULA%20FOOTER.webp'); background-repeat: no-repeat; background-size: cover; background-position: center;">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                    <img draggable="false" src="../../../../public/assets/img/logos/LOGO%20EDITORIAL%20UPTAG.webp" alt="Logo Editorial" width="28" height="28" style="border-radius:6px;">
+                    <span style="font-family:'Playfair Display',serif; color:rgba(255,255,255,0.85); font-size:0.92rem; font-weight:600;">Fondo Editorial Servando Garcés</span>
+                </div>
+                <p>Difundiendo el conocimiento científico, cultural y literario desde la Universidad Politécnica Territorial de Falcón. Creado en 2015.</p>
+                <p class="footer-contact" style="margin-top:0.9rem;">
+                    <a href="mailto:editorialuptag@gmail.com">editorialuptag@gmail.com</a><br>
+                    AV Libertador, Los Orumos<br>
+                    Sede UPTAG, Santa Ana de Coro
+                </p>
+                <p class="cc">© 2026 Fondo Editorial Servando Garcés. &nbsp;
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">
+                        Licencia Creative Commons BY-NC-SA 4.0
+                    </a>
+                </p>
+                <div style="margin-top:0.5rem;">
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+                        <img draggable="false" src="../../../../public/assets/img/cc-by-nc-sa-88x31.png" alt="Creative Commons BY-NC-SA 4.0" style="height:31px; border:0;">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Colecciones</h4>
+                <ul>
+                    <li><a href="#">Todas las colecciones</a></li>
+                    <li><a href="#">Unión Global</a></li>
+                    <li><a href="#">Artes</a></li>
+                    <li><a href="#">Docta</a></li>
+                    <li><a href="#">Médanos de Coro</a></li>
+                    <li><a href="#">Formación Avanzada</a></li>
+                    <li><a href="#">Investigación</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#">Nuestras revistas</a></li>
+                    <li><a href="#">Perspectivas en Formación Avanzada</a></li>
+                    <li><a href="#">Enfoque Tecnológico Universitario</a></li>
+                    <li><a href="#">Tendencias en la Investigación Universitaria</a></li>
+                    <li><a href="#">Publicaciones</a></li>
+                    <li><a href="#">Publica con nosotros</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#">UPTAG</a></li>
+                    <li><a href="#">UNEFM</a></li>
+                    <li><a href="#">Latindex</a></li>
+                    <li><a href="#">Redalyc</a></li>
+                    <li><a href="#">DOAJ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Fondo Editorial Universitario Servando Garcés &nbsp;·&nbsp; UPTAG
+        </div>
+    </footer>
+
+    <!-- ══ ANIMATE.CSS — activa los [data-animate] cuando entran al viewport ══ -->
+    <script>
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var targets = document.querySelectorAll('[data-animate]');
+            if (!targets.length) return;
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var el = entry.target;
+                    el.classList.add('animate__animated', 'animate__' + el.getAttribute('data-animate'));
+                    el.style.opacity = '1'; /* red de seguridad: Animate.css toma el control via keyframes */
+                    obs.unobserve(el);
+                });
+            }, { threshold: 0.15 });
+            targets.forEach(function (el) { obs.observe(el); });
+        })();
+    </script>
+    <noscript><style>[data-animate]{opacity:1!important;}</style></noscript>
+</body>
+</html>
